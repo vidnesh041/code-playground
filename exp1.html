@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Code Playground</title>
+</head>
+<body>
+
+<h1>Interactive Code Playground</h1>
+
+<!-- NAVIGATION (Aligned Horizontally) -->
+<div>
+    <a href="#">Intro</a> |
+    <a href="#">Examples</a> |
+    <a href="#">Practice</a>
+</div>
+
+<hr>
+
+<h2>Intro</h2>
+<p>This is a basic HTML learning page.</p>
+
+<h3>Common Tags</h3>
+<ul>
+    <li>&lt;h1&gt; → Heading</li>
+    <li>&lt;p&gt; → Paragraph</li>
+    <li>&lt;a&gt; → Link</li>
+    <li>&lt;img&gt; → Image</li>
+</ul>
+
+<hr>
+
+<h2>Examples</h2>
+
+<button onclick="setCode('<h1>Heading</h1>')">Heading Example</button>
+<button onclick="setCode('<ul><li>Item 1</li><li>Item 2</li></ul>')">List Example</button>
+<button onclick="setCode('<img src=https://via.placeholder.com/150>')">Image Example</button>
+
+<hr>
+
+<h2>Practice</h2>
+<button onclick="setCode('<h1>My Title</h1><p>Write here</p>')">Start Practice</button>
+
+<hr>
+
+<h2>Playground</h2>
+
+<textarea id="code" rows="10" cols="50">
+<h1>Hello World</h1>
+</textarea>
+<br><br>
+
+<button onclick="runCode()">Run</button>
+<button onclick="resetCode()">Reset</button>
+
+<br><br>
+
+<iframe id="output" width="400" height="200"></iframe>
+
+<script>
+const defaultCode = "<h1>Hello World</h1>";
+
+function runCode() {
+    document.getElementById("output").srcdoc = document.getElementById("code").value;
+}
+
+function resetCode() {
+    document.getElementById("code").value = defaultCode;
+    runCode();
+}
+
+function setCode(c) {
+    document.getElementById("code").value = c;
+    runCode();
+}
+
+runCode();
+</script>
+
+</body>
+</html>
