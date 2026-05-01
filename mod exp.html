@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pro Interactive Playground</title>
+
+<style>
+:root {
+  --primary: #3b82f6;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background:
+    linear-gradient(rgba(15,23,42,0.7), rgba(15,23,42,0.7)),
+    url("https://images.unsplash.com/photo-1555066931-4365d14bab8c");
+  background-size: cover;
+  color: white;
+}
+
+/* HEADER */
+header {
+  background: rgba(59,130,246,0.8);
+  text-align: center;
+  padding: 20px;
+}
+
+/* NAV */
+nav {
+  text-align: center;
+  background: rgba(0,0,0,0.7);
+  padding: 10px;
+}
+
+nav a {
+  margin: 0 15px;
+  cursor: pointer;
+}
+
+/* MAIN */
+main {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 20px;
+}
+
+/* LEFT PANEL */
+article {
+  flex: 1;
+  min-width: 300px;
+  padding: 20px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 15px;
+}
+
+/* RIGHT PANEL */
+.playground {
+  flex: 1;
+  min-width: 300px;
+  padding: 20px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 15px;
+}
+
+/* TEXTAREA */
+textarea {
+  width: 100%;
+  height: 200px;
+  background: black;
+  color: #00ffcc;
+  border-radius: 10px;
+}
+
+/* BUTTONS */
+button {
+  margin: 10px 5px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: none;
+  color: white;
+  cursor: pointer;
+}
+
+.run { background: #22c55e; }
+.reset { background: #f59e0b; }
+.copy { background: #3b82f6; }
+
+/* OUTPUT */
+iframe {
+  width: 100%;
+  height: 200px;
+  border: 2px solid black;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #fff, #f1f5f9);
+}
+
+/* TABS */
+.tab { display: none; }
+.active { display: block; }
+
+/* EXAMPLE CARDS */
+.example-card {
+  background: rgba(255,255,255,0.1);
+  padding: 10px;
+  border-radius: 10px;
+  margin: 10px 0;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.example-card:hover {
+  background: rgba(255,255,255,0.2);
+}
+
+.example-card img {
+  width: 100%;
+  border-radius: 8px;
+  margin-top: 5px;
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<header>⚡ Interactive Code Playground</header>
+
+<nav>
+  <a onclick="showTab('intro')">Intro</a>
+  <a onclick="showTab('examples')">Examples</a>
+  <a onclick="showTab('practice')">Practice</a>
+</nav>
+
+<main>
+
+<article>
+
+<!-- INTRO -->
+<div id="intro" class="tab active">
+  <h2>✨ HTML Basics</h2>
+
+  <h3>📘 Common Tags</h3>
+  <ul>
+    <li><b>&lt;h1&gt;</b> → Heading</li>
+    <li><b>&lt;p&gt;</b> → Paragraph</li>
+    <li><b>&lt;a&gt;</b> → Link</li>
+    <li><b>&lt;img&gt;</b> → Image</li>
+    <li><b>&lt;ul&gt;</b> → List</li>
+    <li><b>&lt;div&gt;</b> → Container</li>
+  </ul>
+
+  <h3>💡 Tips</h3>
+  <ul>
+    <li>Always close tags</li>
+    <li>Use attributes like style, src, href</li>
+    <li>Keep code clean</li>
+  </ul>
+</div>
+
+<!-- EXAMPLES -->
+<div id="examples" class="tab">
+
+  <h3>📘 Code Examples</h3>
+
+  <div class="example-card" onclick="setCode('<h1 style=color:red>Heading</h1>')">
+    Heading Example
+  </div>
+
+  <div class="example-card" onclick="setCode('<ul><li>Item 1</li><li>Item 2</li></ul>')">
+    List Example
+  </div>
+
+  <div class="example-card" onclick="setCode('<table border=1><tr><th>Name</th></tr><tr><td>John</td></tr></table>')">
+    Table Example
+  </div>
+
+  <div class="example-card" onclick="setCode('<form><input placeholder=Name><button>Submit</button></form>')">
+    Form Example
+  </div>
+
+  <div class="example-card" onclick="setCode('<button style=background:blue;color:white>Click Me</button>')">
+    Button Example
+  </div>
+
+  <h3>🖼 Image Based Example</h3>
+
+  <div class="example-card" onclick="setCode('<img src=https://via.placeholder.com/200>')">
+    Image Example
+    <img src="https://via.placeholder.com/200">
+  </div>
+
+</div>
+
+<!-- PRACTICE -->
+<div id="practice" class="tab">
+  <h3>🧠 Practice</h3>
+  <p>Create:</p>
+  <ul>
+    <li>One heading</li>
+    <li>One paragraph</li>
+    <li>One image</li>
+  </ul>
+
+  <button onclick="setCode('<h1>My Title</h1>\n<p>Write here</p>')">Start</button>
+</div>
+
+</article>
+
+<section class="playground">
+
+<textarea id="code">
+<h1>Hello World</h1>
+</textarea>
+
+<br>
+
+<button class="run" onclick="runCode()">Run</button>
+<button class="reset" onclick="resetCode()">Reset</button>
+<button class="copy" onclick="copyCode()">Copy</button>
+
+<iframe id="output"></iframe>
+
+</section>
+
+</main>
+
+<footer>© 2026 Pro Playground</footer>
+
+<script>
+const defaultCode = "<h1>Hello World</h1>";
+
+function showTab(tab) {
+  document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+  document.getElementById(tab).classList.add("active");
+}
+
+function runCode() {
+  output.srcdoc = code.value;
+}
+
+function resetCode() {
+  code.value = defaultCode;
+  runCode();
+}
+
+function copyCode() {
+  code.select();
+  document.execCommand("copy");
+}
+
+function setCode(c) {
+  code.value = c;
+  runCode();
+}
+
+runCode();
+</script>
+
+</body>
+</html>
